@@ -2130,20 +2130,34 @@ function New-StepGroup {
     return $group
 }
 
+function Add-DisabledLook {
+    # A flat button keeps its fill when disabled, which leaves dark text on a dark fill.
+    param([System.Windows.Forms.Button]$Button)
+    $state = @{ Back = $Button.BackColor }
+    $apply = {
+        if ($Button.Enabled) { $Button.BackColor = $state.Back }
+        else { $state.Back = $Button.BackColor; $Button.BackColor = [System.Drawing.Color]::FromArgb(214, 214, 214) }
+    }.GetNewClosure()
+    $Button.Add_EnabledChanged($apply)
+    if (-not $Button.Enabled) { & $apply }
+}
+
 # -----------------------------
 # Build UI
 # -----------------------------
 $form = New-Object System.Windows.Forms.Form
 $form.Text = "Azure SQL DDL Exporter"
 $form.StartPosition = 'CenterScreen'
-$form.Size = New-Object System.Drawing.Size(1500, 1060)
+# Keep the window inside the screen, above the taskbar.
+$area = [System.Windows.Forms.Screen]::PrimaryScreen.WorkingArea
+$form.Size = New-Object System.Drawing.Size([Math]::Min(1500, $area.Width), [Math]::Min(1060, $area.Height))
 $form.MinimumSize = New-Object System.Drawing.Size(1200, 900)
 $form.BackColor = [System.Drawing.Color]::FromArgb(245, 245, 245)
 $form.Font = New-Object System.Drawing.Font("Segoe UI", 10)
 
 $headerPanel = New-Object System.Windows.Forms.Panel
 $headerPanel.Dock = 'Top'
-$headerPanel.Height = 58
+$headerPanel.Height = 66
 $headerPanel.BackColor = [System.Drawing.Color]::FromArgb(48, 48, 48)
 
 $lblTitle = New-Object System.Windows.Forms.Label
@@ -2158,7 +2172,7 @@ $lblSubtitle.Text = "Script Azure SQL Database objects to .sql files"
 $lblSubtitle.ForeColor = [System.Drawing.Color]::FromArgb(212, 212, 212)
 $lblSubtitle.Font = New-Object System.Drawing.Font("Segoe UI", 9)
 $lblSubtitle.AutoSize = $true
-$lblSubtitle.Location = New-Object System.Drawing.Point(20, 33)
+$lblSubtitle.Location = New-Object System.Drawing.Point(20, 40)
 
 $headerPanel.Controls.AddRange(@($lblTitle, $lblSubtitle))
 $form.Controls.Add($headerPanel)
@@ -2172,6 +2186,7 @@ $mainPanel = New-Object System.Windows.Forms.Panel
 $mainPanel.Dock = 'Fill'
 $mainPanel.Padding = New-Object System.Windows.Forms.Padding(8)
 $form.Controls.Add($mainPanel)
+$mainPanel.BringToFront()   # docked last, so it fills what the header and progress bar leave
 
 $split = New-Object System.Windows.Forms.SplitContainer
 $split.Dock = 'Fill'
@@ -2212,6 +2227,7 @@ $lblDiag.AutoSize = $true
 $lblDiag.Location = New-Object System.Drawing.Point(18, 86)
 $lblDiag.Font = New-Object System.Drawing.Font("Segoe UI", 8)
 
+Add-DisabledLook $btnLogin
 $grpLogin.Controls.AddRange(@($btnLogin, $lblAccount, $lblDiag))
 $leftFlow.Controls.Add($grpLogin)
 
@@ -2347,6 +2363,7 @@ $btnExport.FlatStyle = 'Flat'
 $btnExport.BackColor = [System.Drawing.Color]::FromArgb(22, 128, 61)
 $btnExport.ForeColor = [System.Drawing.Color]::White
 $btnExport.Enabled = $false
+Add-DisabledLook $btnExport
 
 $btnClose = New-Object System.Windows.Forms.Button
 $btnClose.Name = 'btnClose'

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 - 2026-12-23
+
+- The header no longer covers the top of Step 1 and the activity log.
+- Buttons that are turned off are readable.
+- The window opens inside the screen, above the taskbar.
+
 ## 1.0.0 - 2026-12-23 - First public version
 
 ### Fixed: generated SQL
