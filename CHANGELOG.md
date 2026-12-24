@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 - 2026-12-23
+
+- Views, procedures and functions created from the combined scripts no longer store the script's comment lines in their definition.
+- Added offline tests, and a test that rebuilds a database on a real SQL Server from the exported scripts.
+
 ## 1.0.1 - 2026-12-23
 
 - The header no longer covers the top of Step 1 and the activity log.

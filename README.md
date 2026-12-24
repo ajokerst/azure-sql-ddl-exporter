@@ -132,6 +132,13 @@ The Az modules may save your sign-in context on the computer, according to their
 - **"No definition returned"**: the object is encrypted or CLR, you lack `VIEW DEFINITION`, or it was dropped after the list loaded.
 - **Anything else**: read `exception_dump.txt` in the diagnostics folder shown in Step 1.
 
+## Tests
+
+- `pwsh -NoProfile -File ./tests/Test-AzureSqlDdlExporter.ps1` runs offline tests with made-up catalog rows.
+- `tests/Test-WithSqlServer.ps1` exports a database from a real SQL Server, rebuilds it from the scripts and compares the two. It creates and drops databases named `DdlTestSource` and `DdlTestCopy`, so only use a throwaway server.
+
+Both run on GitHub after every push. Signing in to Azure and exporting from Azure SQL have not been tested.
+
 ## License
 
 MIT. See `LICENSE`.

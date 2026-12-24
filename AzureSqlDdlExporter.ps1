@@ -1833,6 +1833,7 @@ function Write-CombinedScript {
         $content.Add("-- ============================================")
         $content.Add("-- Source: $($entry.Name)")
         $content.Add("-- ============================================")
+        $content.Add("GO")   # keeps this comment out of the stored view, procedure or function
         $content.Add($entry.Body)
         $content.Add("GO")
         $content.Add("")
@@ -1843,6 +1844,7 @@ function Write-CombinedScript {
         $content.Add("-- ============================================")
         $content.Add("-- Foreign keys, system versioning and triggers")
         $content.Add("-- ============================================")
+        $content.Add("GO")
         foreach ($s in $extra) {
             $content.Add($s)
             $content.Add("GO")
