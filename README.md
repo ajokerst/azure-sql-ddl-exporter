@@ -4,6 +4,10 @@ A Windows GUI (PowerShell) that saves the definitions of Azure SQL Database tabl
 
 It only reads from the database. Review the scripts before you run them anywhere: they are not a full database backup (see Known limitations).
 
+![The exporter with a sample database: twelve objects ticked and the log of a finished export](docs/screenshots/window.png)
+
+*Sample data.*
+
 ## Requirements
 
 - Windows 10 or 11.
